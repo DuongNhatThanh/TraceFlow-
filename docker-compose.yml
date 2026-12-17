@@ -1,0 +1,21 @@
+services:
+  tracking:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: long-term-tracking
+    container_name: long-term-tracking
+    tty: true
+    volumes:
+      - ./src:/app/
+      - ./assets/checkpoints:/checkpoints
+      - ./assets/videos:/videos
+    command: /bin/bash
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
