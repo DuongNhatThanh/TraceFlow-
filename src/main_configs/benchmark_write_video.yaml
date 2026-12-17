@@ -1,0 +1,12 @@
+write_video: true
+fill_skipped_frames: false
+respect_fps: false
+
+sam2_checkpoint: "/checkpoints/sam2.1_hiera_tiny.pt"
+model_cfg: "configs/sam2.1/sam2.1_hiera_t_512.yaml"
+
+video_path: "/videos/demo_1.mp4"
+output_path: "/videos/tracked_result.mp4"
+bbox:
+  - [671, 537]
+  - [725, 602]
